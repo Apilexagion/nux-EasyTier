@@ -1,0 +1,74 @@
+{
+  "admin/easytier": {
+    "title": "EasyTier",
+    "order": 66,
+    "action": {
+      "type": "view",
+      "path": "easytier-mini-v2"
+    },
+    "depends": {
+      "acl": [
+        "luci-mod-system-config"
+      ],
+      "fs": {
+        "/usr/lib/easytier-mini/configctl": "executable"
+      }
+    }
+  },
+  "admin/easytier/state": {
+    "action": {
+      "type": "function",
+      "module": "luci.controller.admin.easytier",
+      "function": "state",
+      "post": true
+    }
+  },
+  "admin/easytier/nodes": {
+    "action": {
+      "type": "function",
+      "module": "luci.controller.admin.easytier",
+      "function": "nodes",
+      "post": true
+    }
+  },
+  "admin/easytier/apply": {
+    "action": {
+      "type": "function",
+      "module": "luci.controller.admin.easytier",
+      "function": "apply",
+      "post": true
+    }
+  },
+  "admin/easytier/start": {
+    "action": {
+      "type": "function",
+      "module": "luci.controller.admin.easytier",
+      "function": "start",
+      "post": true
+    }
+  },
+  "admin/easytier/stop": {
+    "action": {
+      "type": "function",
+      "module": "luci.controller.admin.easytier",
+      "function": "stop",
+      "post": true
+    }
+  },
+  "admin/easytier/notes": {
+    "action": {
+      "type": "function",
+      "module": "luci.controller.admin.easytier",
+      "function": "notes",
+      "post": true
+    }
+  },
+  "admin/easytier/note": {
+    "action": {
+      "type": "function",
+      "module": "luci.controller.admin.easytier",
+      "function": "note",
+      "post": true
+    }
+  }
+}
