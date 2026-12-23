@@ -227,7 +227,7 @@ mod abi {
         wasi::runtime_driver::{RuntimeDriveOutcome, RuntimeDriver},
     };
 
-    use super::{WasiCoreRuntime, new_wasi_core_runtime};
+    use super::{AtomicU64, WasiCoreRuntime, new_wasi_core_runtime};
     #[cfg(feature = "wasm-host-tunnel")]
     use crate::wasi::schema::WasiHostTunnelMetadata;
     use crate::wasi::schema::{WasiCoreInstanceCreateConfig, WasiCoreInstanceUpdateConfig};
