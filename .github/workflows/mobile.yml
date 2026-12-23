@@ -119,7 +119,7 @@ jobs:
           # default: "v0-rust"
           prefix-key: ""
           shared-key: mobile-${{ env.TARGET }}-${{ needs.pre_job.outputs.full_build }}
-          cache-targets: "true"
+          cache-targets: "false"
           save-if: ${{ github.event_name != 'pull_request' }}
 
       - name: Check Android ARM64
@@ -152,6 +152,7 @@ jobs:
         uses: actions/upload-artifact@v5
         with:
           name: easytier-mobile-android-${{ matrix.ARCH }}
+          retention-days: 7
           path: |
             ./artifacts/*
 

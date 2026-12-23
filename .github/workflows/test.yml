@@ -107,6 +107,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           shared-key: test-check
+          cache-targets: "false"
           save-if: ${{ github.event_name != 'pull_request' }}
 
       - uses: taiki-e/install-action@cargo-hack
@@ -154,6 +155,9 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: Swatinem/rust-cache@v2
+        with:
+          cache-targets: "false"
+          save-if: ${{ github.event_name != 'pull_request' }}
 
       - uses: taiki-e/install-action@nextest
 
