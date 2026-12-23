@@ -1,6 +1,8 @@
 //! Runtime implementation and lifecycle exports for a WASI core instance.
 
-use std::sync::{Arc, atomic::AtomicU64};
+use std::sync::Arc;
+
+use atomic_shim::AtomicU64;
 
 use crate::{
     config::toml::TomlConfig,
@@ -208,10 +210,7 @@ mod abi {
     use std::{
         cell::RefCell,
         collections::BTreeMap,
-        sync::{
-            Arc, Mutex,
-            atomic::{AtomicU64, Ordering},
-        },
+        sync::{Arc, Mutex, atomic::Ordering},
     };
 
     use tokio::{runtime::Builder, task::JoinHandle};

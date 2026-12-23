@@ -152,6 +152,7 @@ jobs:
         uses: actions/upload-artifact@v5
         with:
           name: easytier-mobile-android-${{ matrix.ARCH }}
+          retention-days: 7
           path: |
             ./artifacts/*
 

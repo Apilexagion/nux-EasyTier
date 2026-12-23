@@ -141,6 +141,7 @@ jobs:
         uses: actions/upload-artifact@v5
         with:
           name: easytier-web-dashboard
+          retention-days: 7
           path: |
             easytier-web/frontend/dist/*
   build:
@@ -244,7 +245,8 @@ jobs:
           # default: "v0-rust"
           prefix-key: ""
           shared-key: core-release-${{ matrix.TARGET }}
-          cache-targets: "true"
+          # 低频交叉编译目标的缓存体积过大，关闭目标缓存，避免超过 Actions 仓库配额。
+          cache-targets: ${{ matrix.TARGET != 'riscv64gc-unknown-linux-musl' && matrix.TARGET != 'loongarch64-unknown-linux-musl' }}
 
       - uses: mlugg/setup-zig@v2
         if: ${{ contains(matrix.OS, 'ubuntu') }}
@@ -348,6 +350,7 @@ jobs:
         uses: actions/upload-artifact@v5
         with:
           name: easytier-${{ matrix.ARTIFACT_NAME }}
+          retention-days: 7
           path: |
             ./artifacts/*
 
@@ -389,6 +392,7 @@ jobs:
         uses: actions/upload-artifact@v5
         with:
           name: signpath-signed-${{ matrix.ARTIFACT_NAME }}
+          retention-days: 7
           path: ./signpath-signed-artifacts/*
           if-no-files-found: error
 
