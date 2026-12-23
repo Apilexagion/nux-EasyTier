@@ -119,7 +119,7 @@ jobs:
           # default: "v0-rust"
           prefix-key: ""
           shared-key: mobile-${{ env.TARGET }}-${{ needs.pre_job.outputs.full_build }}
-          cache-targets: "true"
+          cache-targets: "false"
           save-if: ${{ github.event_name != 'pull_request' }}
 
       - name: Check Android ARM64

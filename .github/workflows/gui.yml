@@ -85,6 +85,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           shared-key: gui-check-x86_64-unknown-linux-gnu
+          cache-targets: "false"
           save-if: ${{ github.event_name != 'pull_request' }}
 
       - name: Check GUI
@@ -157,7 +158,7 @@ jobs:
           # default: "v0-rust"
           prefix-key: ""
           shared-key: gui-release-${{ matrix.GUI_TARGET }}
-          cache-targets: "true"
+          cache-targets: "false"
 
       - name: copy correct DLLs
         if: ${{ contains(matrix.GUI_TARGET, 'windows') }}

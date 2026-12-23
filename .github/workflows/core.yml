@@ -112,6 +112,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           shared-key: core-check-${{ matrix.TARGET }}
+          cache-targets: "false"
           save-if: ${{ github.event_name != 'pull_request' }}
 
       - name: Check Core and Web
@@ -246,7 +247,7 @@ jobs:
           prefix-key: ""
           shared-key: core-release-${{ matrix.TARGET }}
           # 低频交叉编译目标的缓存体积过大，关闭目标缓存，避免超过 Actions 仓库配额。
-          cache-targets: ${{ matrix.TARGET != 'riscv64gc-unknown-linux-musl' && matrix.TARGET != 'loongarch64-unknown-linux-musl' }}
+          cache-targets: ${{ matrix.TARGET != 'riscv64gc-unknown-linux-musl' && matrix.TARGET != 'loongarch64-unknown-linux-musl' && matrix.TARGET != 'x86_64-unknown-freebsd' }}
 
       - uses: mlugg/setup-zig@v2
         if: ${{ contains(matrix.OS, 'ubuntu') }}
